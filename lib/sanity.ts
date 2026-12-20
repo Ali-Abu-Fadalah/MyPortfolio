@@ -116,14 +116,14 @@ export interface Profile {
 const MOCK_PROFILE: Profile = {
   _id: "mock-profile",
   name: "Ali Abu Fadaleh",
-  specialty: "Computer Science Engineer",
-  bio: "Computer Science Engineer building scalable systems and high-performance web applications.",
-  aboutBio: "I am a Computer Science Engineer focused on building fast, scalable, and intelligent systems. I obsess over clean architecture, developer experience, and delivering robust backend operations.",
+  specialty: "Computer Science Graduate",
+  bio: "Computer Science graduate with experience in platform operations, customer support, and JavaScript browser extensions.",
+  aboutBio: "I support customers and maintain product listings at Ayshei. I also build browser extensions that simplify routine tasks.",
   githubUsername: "Ali-Abu-Fadalah",
-  email: "ali.abufadalah@gmail.com",
-  linkedinUrl: "https://linkedin.com/in/ali-abu-fadalah",
+  email: "aliabufadaleh@gmail.com",
+  linkedinUrl: "https://linkedin.com/in/ali-abu-fadaleh",
   copyrightName: "Ali Abu Fadaleh",
-  aboutHeadline: "Architecting scalable backend logic and enterprise web solutions",
+  aboutHeadline: "From customer support to *browser automation*",
   techHeadline: "Tech Stack",
   techSubheadline: "Languages, frameworks, databases, and tools I build modern software with.",
   experienceHeadline: "Professional Journey",
@@ -131,24 +131,19 @@ const MOCK_PROFILE: Profile = {
   footerHeadline: "Let's build something *great* together.",
   resumeUrl: "/resume.pdf",
   heroRoles: [
-    'Computer Science Engineer',
-    'Operations & Logistics',
-    'Backend Systems Builder',
-    'Software Developer',
+    'Platform Support & Operations',
+    'Browser Extension Development',
   ],
 
   aboutCodeSnippet: {
     name: 'Ali Abu Fadaleh',
-    role: 'Computer Science Engineer',
-    focus: ['Performance', 'Systems Architecture', 'Operations', 'Clean Code'],
+    role: 'Computer Science Graduate',
+    focus: ['Platform operations', 'Customer support', 'JavaScript browser extensions'],
     available: true,
-    location: 'Available Worldwide',
+    location: 'Amman, Jordan',
   },
   aboutStats: [
     { target: 3, suffix: '+', label: 'Years Experience' },
-    { target: 20, suffix: '+', label: 'Projects Shipped' },
-    { target: 10, suffix: '+', label: 'Technologies' },
-    { target: 100, suffix: '+', label: 'GitHub Commits' },
   ],
   availabilityText: 'Available for new opportunities',
   timelineNowText: '— Building & growing',
@@ -288,32 +283,37 @@ const MOCK_EXPERIENCES: Experience[] = [
   {
     _id: 'e1',
     role: 'B.S. in Computer Science',
-    organization: 'University',
+    organization: 'Isra University, Amman, Jordan',
     type: 'Education',
-    dateRange: '2019 - 2023',
-    description: 'Specialized in Systems Engineering and software development.',
-    order: 1,
+    dateRange: 'Graduated Jul 2026',
+    description: 'Graduated with an 82% GPA. Co-developed a dashboard for live sensor readings.',
+    order: 2,
     _createdAt: '2023-01-01T00:00:00Z'
   },
   {
     _id: 'e2',
-    role: 'Operations/Logistics',
-    organization: 'Shipa',
+    role: 'Customer Service & Operations Agent',
+    organization: 'Shipa Delivery',
     type: 'Work',
-    dateRange: 'Recent',
-    description: 'Managing complex logistics operations and ensuring streamlined processes across supply chains.',
-    order: 2,
+    dateRange: 'Nov 2024 – Jul 2026',
+    description: 'Tracked shipments in Oracle NetSuite ERP and coordinated with operations teams to resolve delivery issues.',
+    order: 3,
     _createdAt: '2023-06-01T00:00:00Z'
   },
   {
     _id: 'e3',
-    role: 'Computer Science Engineer',
-    organization: 'Freelance & Projects',
+    role: 'Platform Support & Operations Agent',
+    organization: 'Ayshei',
     type: 'Work',
-    dateRange: 'Ongoing',
-    description: 'Engineered high-performance web applications using modern web technologies and robust backend architecture.',
-    order: 3,
-    _createdAt: '2024-01-01T00:00:00Z'
+    dateRange: 'Jul 2026 – Present',
+    description: 'Maintain product listings, coordinate platform operations, and support customers by phone and chat.',
+    order: 4,
+    _createdAt: '2026-07-01T00:00:00Z'
+  },
+  {
+    _id: 'e4', role: 'Customer Service Representative', organization: 'Extensya', type: 'Work',
+    dateRange: 'Aug 2023 – Oct 2024', order: 1, _createdAt: '2023-08-01T00:00:00Z',
+    description: 'Documented and escalated support tickets and labeled customer support data for automation workflows.'
   }
 ];
 

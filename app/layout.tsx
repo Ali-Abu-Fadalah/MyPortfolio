@@ -28,19 +28,21 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500'],
 });
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const { bio: description } = await getProfile();
+  return {
   title: 'Ali Abu Fadaleh | Portfolio',
-  description: 'Computer Science Engineer & Enterprise Systems Specialist — building high-performance web apps, AI integrations, and developer tooling.',
+  description,
   keywords: [
     'Software Engineer', 'Developer Portfolio', 'Next.js', 'Three.js',
     'React Three Fiber', 'Web Development', 'TypeScript', 'Framer Motion',
-    'Enterprise Systems', 'AI Integration',
+    'Platform Support', 'Browser Extensions',
   ],
   authors: [{ name: 'Ali Abu Fadaleh', url: 'https://github.com/Ali-Abu-Fadalah' }],
   metadataBase: new URL('https://aliabufadaleh.me'),
   openGraph: {
     title: 'Ali Abu Fadaleh | Portfolio',
-    description: 'Computer Science Engineer & Enterprise Systems Specialist.',
+    description,
     url: 'https://aliabufadaleh.me',
     siteName: 'Ali Abu Fadaleh Portfolio',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Ali Abu Fadaleh Portfolio' }],
@@ -50,10 +52,11 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Ali Abu Fadaleh | Portfolio',
-    description: 'Computer Science Engineer & Enterprise Systems Specialist.',
+    description,
     images: ['/og-image.png'],
   },
-};
+  };
+}
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const profile = await getProfile();
