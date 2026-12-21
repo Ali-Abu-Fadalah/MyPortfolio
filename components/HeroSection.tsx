@@ -220,6 +220,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
       <div className="relative z-20 flex flex-col items-center text-center px-6 sm:px-8 max-w-4xl mx-auto w-full">
 
         {/* Available badge */}
+        {profile.aboutCodeSnippet?.available && (
         <motion.div {...getAnim(0.1)} className="mb-6">
           <span
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border"
@@ -230,9 +231,10 @@ export function HeroSection({ profile }: HeroSectionProps) {
             }}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-dot" />
-            Available for work
+            {profile.availabilityText || 'Available for work'}
           </span>
         </motion.div>
+        )}
 
         {/* Name */}
         <motion.h1

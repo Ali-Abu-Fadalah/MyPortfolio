@@ -316,7 +316,7 @@ export function AboutSection({ profile }: { profile: Profile }) {
                   )}
 
                   {/* Availability badge with sonar ring */}
-                  <AvailabilityBadge mobile />
+                  {codeSnippet.available && <AvailabilityBadge mobile />}
                 </motion.div>
               )}
 
@@ -381,7 +381,7 @@ export function AboutSection({ profile }: { profile: Profile }) {
                 ))}
               </div>
 
-              <AvailabilityBadge />
+              {codeSnippet.available && <AvailabilityBadge />}
             </motion.div>
 
             {/* RIGHT — Code card */}

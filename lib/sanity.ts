@@ -1,4 +1,5 @@
 import { createClient } from 'next-sanity';
+import { cache } from 'react';
 
 export const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'placeholder-project-id',
@@ -158,7 +159,7 @@ const MOCK_PROFILE: Profile = {
   ],
 };
 
-export async function getProfile(): Promise<Profile> {
+export const getProfile = cache(async function getProfile(): Promise<Profile> {
   const isMock = 
     !process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 
     process.env.NEXT_PUBLIC_SANITY_PROJECT_ID === 'your-project-id' || 
@@ -196,13 +197,14 @@ export async function getProfile(): Promise<Profile> {
       footerPitch,
       footerLocation
     }[0]`;
-    const data = await client.fetch<Profile>(query);
+    // Share the profile within one render, but read fresh published content on each request.
+    const data = await client.fetch<Profile>(query, {}, { cache: 'no-store', perspective: 'published' });
     return data || MOCK_PROFILE;
   } catch (error) {
     console.error("Failed to fetch profile from Sanity, using mock data:", error);
     return MOCK_PROFILE;
   }
-}
+});
 
 export interface Skill {
   _id: string;
